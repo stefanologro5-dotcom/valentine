@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #ffe6eb;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      width: 520px;
+    }
+
+    .gif {
+      width: 280px; /* GIF PIÙ GRANDE */
+      margin-bottom: 20px;
+      z-index: 10;
+      position: relative;
+    }
+
+    p {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 10;
+      background: #ffe6eb;
+      padding: 5px 10px;
+      display: inline-block;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+      z-index: 1;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease, left 0.3s ease;
+      position: absolute;
+      white-space: nowrap;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      left: 80px;
+    }
+
+    #no {
+      background-color: #ccc;
+      left: 260px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <img
+      class="gif"
+      src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+      alt="Cute gif"
+    >
+
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <script>
+    let scale = 1;
+    let noOffset = 260;
+    const step = 35;
+
+    const noMessages = [
+      "Are you sure?",
+      "Really sure??",
+      "Think again!",
+      "Last chance!",
+      "Surely not?",
+      "You might regret this!",
+      "Give it another thought!",
+      "This is not wise!",
+      "Don’t be so cold!",
+      "Come on…",
+      "You know you want to 💖",
+      "Final answer?"
+    ];
+
+    let clickCount = 0;
+
+    const yesButton = document.getElementById("yes");
+    const noButton = document.getElementById("no");
+
+    noButton.addEventListener("click", () => {
+      if (clickCount < noMessages.length) {
+        noButton.textContent = noMessages[clickCount];
+      } else {
+        noButton.textContent = "Okay, I give up 😅";
+      }
+
+      clickCount++;
+
+      scale += 0.2;
+      yesButton.style.transform = `scale(${scale})`;
+
+      noOffset += step;
+      noButton.style.left = noOffset + "px";
+    });
+
+    // 👉 CLICK SU YES → NUOVA PAGINA
+    yesButton.addEventListener("click", () => {
+      window.location.href = "yes.html";
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
